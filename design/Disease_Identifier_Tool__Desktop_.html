@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FieldGuard — Disease Identifier Tool</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="52cdb273fa12297c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E6B43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4DF',
+        'on-success-container': '#0B3D23',
+        'warning': '#A04100',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCB',
+        'on-warning-container': '#562000',
+        'light-primary': '#005127',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B6B3A',
+        'light-on-primary-container': '#9AE9AB',
+        'light-secondary': '#A04100',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF8340',
+        'light-on-secondary-container': '#682800',
+        'light-tertiary': '#004E57',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006874',
+        'light-on-tertiary-container': '#96E4F2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F3FCEA',
+        'light-on-background': '#161E13',
+        'light-surface': '#F3FCEA',
+        'light-surface-dim': '#D4DDCC',
+        'light-surface-bright': '#F3FCEA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF7E5',
+        'light-surface-container': '#E8F1DF',
+        'light-surface-container-high': '#E2EBD9',
+        'light-surface-container-highest': '#DCE6D4',
+        'light-on-surface': '#161E13',
+        'light-surface-variant': '#DBE5D9',
+        'light-on-surface-variant': '#404940',
+        'light-outline': '#707A6F',
+        'light-outline-variant': '#BFC9BD',
+        'light-inverse-surface': '#2A3327',
+        'light-inverse-on-surface': '#EAF4E2',
+        'light-inverse-primary': '#8AD89C',
+        'dark-primary': '#8AD89C',
+        'dark-on-primary': '#003919',
+        'dark-primary-container': '#1B6B3A',
+        'dark-on-primary-container': '#9AE9AB',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#562000',
+        'dark-secondary-container': '#AF4800',
+        'dark-on-secondary-container': '#FFE2D6',
+        'dark-tertiary': '#85D3E0',
+        'dark-on-tertiary': '#00363D',
+        'dark-tertiary-container': '#006874',
+        'dark-on-tertiary-container': '#96E4F2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#0E150B',
+        'dark-on-background': '#DCE6D4',
+        'dark-surface': '#0E150B',
+        'dark-surface-dim': '#0E150B',
+        'dark-surface-bright': '#333C2F',
+        'dark-surface-container-lowest': '#091007',
+        'dark-surface-container-low': '#161E13',
+        'dark-surface-container': '#1A2217',
+        'dark-surface-container-high': '#242C21',
+        'dark-surface-container-highest': '#2F372B',
+        'dark-on-surface': '#DCE6D4',
+        'dark-surface-variant': '#404940',
+        'dark-on-surface-variant': '#BFC9BD',
+        'dark-outline': '#899389',
+        'dark-outline-variant': '#404940',
+        'dark-inverse-surface': '#DCE6D4',
+        'dark-inverse-on-surface': '#2A3327',
+        'dark-inverse-primary': '#1C6C3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'section-mobile': '36px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes fieldBreezeSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(16px, -10px, 0) rotate(3deg); }
+    }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-breeze-slow { animation: fieldBreezeSlow 15s ease-in-out infinite; }
+    .anim-fade-rise { animation: fadeRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-breeze-slow, .anim-fade-rise { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col relative overflow-x-clip">
+
+    <!-- Subtle Animated Botanical Background -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <svg class="absolute -top-12 -right-12 w-80 h-80 text-light-primary opacity-[0.06] anim-breeze-slow" viewBox="0 0 240 240" fill="none">
+        <path d="M205 205C120 185 65 120 35 35C118 55 185 110 205 205Z" fill="currentColor" style="transform-box: fill-box; transform-origin: center;"></path>
+      </svg>
+    </div>
+
+    <!-- Top Site Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../awareness-home-desktop/AwarenessHomeDesktop.html" class="inline-flex items-center gap-gutter-sm text-light-primary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">FieldGuard</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="../awareness-home-desktop/AwarenessHomeDesktop.html#disease-guide" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Plant Diseases</a>
+          <a href="../awareness-home-desktop/AwarenessHomeDesktop.html#crop-categories" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">All Crops</a>
+          <a href="../awareness-home-desktop/AwarenessHomeDesktop.html#prevention-checklist" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">How to Prevent</a>
+          <a href="../awareness-home-desktop/AwarenessHomeDesktop.html#field-helpline" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Ask an Expert</a>
+        </nav>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="resetIdentifier()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restart_alt</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Start Over</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 relative z-10 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg anim-fade-rise">
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Quick Plant Check</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface text-balance">Check Sick Crop</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Tap crop signs
+          </p>
+        </div>
+
+        <button type="button" onclick="resetIdentifier()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Start Over</span>
+        </button>
+      </div>
+
+      <!-- Two-Column Identifier Workspace -->
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: 3-Step Symptom Selector -->
+        <section class="col-span-7 flex flex-col gap-gutter-md" aria-label="Symptom selection steps">
+
+          <!-- Step 1: Select Crop -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Pick Crop</h2>
+              <span id="selected-crop-label" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Tomato</span>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Select crop">
+              <button type="button" data-crop="tomato" onclick="selectCrop(&#39;tomato&#39;)" aria-pressed="true" class="crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer">Tomato</button>
+              <button type="button" data-crop="rice" onclick="selectCrop(&#39;rice&#39;)" aria-pressed="false" class="crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md cursor-pointer">Rice</button>
+              <button type="button" data-crop="wheat" onclick="selectCrop(&#39;wheat&#39;)" aria-pressed="false" class="crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md cursor-pointer">Wheat</button>
+              <button type="button" data-crop="maize" onclick="selectCrop(&#39;maize&#39;)" aria-pressed="false" class="crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md cursor-pointer">Maize</button>
+              <button type="button" data-crop="banana" onclick="selectCrop(&#39;banana&#39;)" aria-pressed="false" class="crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md cursor-pointer">Banana</button>
+              <button type="button" data-crop="soybean" onclick="selectCrop(&#39;soybean&#39;)" aria-pressed="false" class="crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md cursor-pointer">Soybean</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Affected Plant Part -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Sick Part</h2>
+              <span id="selected-part-label" class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Leaves</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-gutter-md" role="group" aria-label="Affected plant part">
+              <button type="button" data-part="leaves" onclick="selectPart(&#39;leaves&#39;)" aria-pressed="true" class="part-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded-md bg-light-surface-variant border border-light-primary text-light-on-surface cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">eco</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Leaves</span>
+              </button>
+              <button type="button" data-part="stem" onclick="selectPart(&#39;stem&#39;)" aria-pressed="false" class="part-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">grass</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Stem</span>
+              </button>
+              <button type="button" data-part="fruit" onclick="selectPart(&#39;fruit&#39;)" aria-pressed="false" class="part-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">nutrition</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Fruit</span>
+              </button>
+              <button type="button" data-part="roots" onclick="selectPart(&#39;roots&#39;)" aria-pressed="false" class="part-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">psychiatry</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Roots</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Visual Symptoms -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">3. Leaf Sign</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Updates live</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md" role="group" aria-label="Visual symptoms">
+              <button type="button" data-symptom="water-soaked" onclick="selectSymptom(&#39;water-soaked&#39;)" aria-pressed="true" class="sym-btn text-left p-gutter-md rounded-md bg-light-surface-variant border border-light-primary flex flex-col gap-gutter-xs cursor-pointer">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Dark wet spots</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">White fuzz under</span>
+              </button>
+
+              <button type="button" data-symptom="diamond" onclick="selectSymptom(&#39;diamond&#39;)" aria-pressed="false" class="sym-btn text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container flex flex-col gap-gutter-xs cursor-pointer">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Gray diamond spots</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dark brown edges</span>
+              </button>
+
+              <button type="button" data-symptom="orange-pustules" onclick="selectSymptom(&#39;orange-pustules&#39;)" aria-pressed="false" class="sym-btn text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container flex flex-col gap-gutter-xs cursor-pointer">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Orange dust lines</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Yellow powder rubs</span>
+              </button>
+
+              <button type="button" data-symptom="tan-cigar" onclick="selectSymptom(&#39;tan-cigar&#39;)" aria-pressed="false" class="sym-btn text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container flex flex-col gap-gutter-xs cursor-pointer">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Long brown spots</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">On lower leaves</span>
+              </button>
+
+              <button type="button" data-symptom="yellow-skirt" onclick="selectSymptom(&#39;yellow-skirt&#39;)" aria-pressed="false" class="sym-btn text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container flex flex-col gap-gutter-xs cursor-pointer">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Yellow drooping leaves</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Old leaves hang</span>
+              </button>
+
+              <button type="button" data-symptom="tan-underside" onclick="selectSymptom(&#39;tan-underside&#39;)" aria-pressed="false" class="sym-btn text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container flex flex-col gap-gutter-xs cursor-pointer">
+                <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Red leaf bumps</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Under lower leaves</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Live Diagnosis & Treatment Output -->
+        <aside class="col-span-5 bg-light-surface-container-lowest rounded-xl p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md" aria-label="Diagnosis result">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="match-confidence" class="px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-body text-label-md" data-design-text-token="label-md">Likely Match</span>
+            <span id="match-temp" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15°C–22°C</span>
+          </div>
+
+          <img id="match-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBJ-SaAJpgGXwgTcN2Pd9jTYygqo9ARnFWDRNPrmVe0hTyBHJx9udhjMkFkwNPfLO-0HZ01A-ZY9-P9Sez50T7elvQwNh-pAM3D2RNIcdJMbzYpcMgSw3YVWC8VMvZ1kemwQAEC_xMVYYICeJVf7h-SqEHRQVuXhr1e7QZxrKSYT43zwmDnWV_MotkDyWuKEhy35Cgv7WFbw4ko1RvGUj4MBaoghMGuU3DH2oeQAiubm6_p5yFr7yosfbi97Ik" alt="Crop disease photo" class="w-full h-52 object-cover rounded-lg border border-light-outline-variant" data-stitch-original-src="a5ba144a2461f40d===../../images/disease_late_blight.jpg">
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="match-meta" class="font-body text-label-md text-light-error" data-design-text-token="label-md">Spreads Fast</span>
+            <h2 id="match-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Late Blight</h2>
+            <p id="match-summary" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Dark wet spots
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">1. Do today</span>
+              <p id="match-immediate" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Remove sick leaves
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">2. Safe spray</span>
+              <p id="match-treatment" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Spray copper mix
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">3. Next season</span>
+              <p id="match-prevention" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Keep leaves dry
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Help: 1800-425-3910</span>
+            <a href="../awareness-home-desktop/AwarenessHomeDesktop.html#disease-guide" class="font-body text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">All Diseases</a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">eco</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">FieldGuard · Crop Health</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Dec 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="a5ba144a2461f40d===../../images/disease_late_blight.jpg|||66820de1a83bd360===../../images/disease_rice_blast.jpg|||e32fe32c77c8185d===../../images/disease_wheat_rust.jpg|||09c7955fc2ec03dd===../../images/disease_maize_blight.jpg|||ff67d2e6873f7370===../../images/hero_field_inspection.jpg|||ff67d2e6873f7370===../../images/hero_field_inspection.jpg">
+    const diseases = {
+      'water-soaked': {
+        crop: 'tomato',
+        cropLabel: 'Tomato',
+        title: 'Late Blight',
+        meta: 'Spreads Fast',
+        temp: '15°C–22°C',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBJ-SaAJpgGXwgTcN2Pd9jTYygqo9ARnFWDRNPrmVe0hTyBHJx9udhjMkFkwNPfLO-0HZ01A-ZY9-P9Sez50T7elvQwNh-pAM3D2RNIcdJMbzYpcMgSw3YVWC8VMvZ1kemwQAEC_xMVYYICeJVf7h-SqEHRQVuXhr1e7QZxrKSYT43zwmDnWV_MotkDyWuKEhy35Cgv7WFbw4ko1RvGUj4MBaoghMGuU3DH2oeQAiubm6_p5yFr7yosfbi97Ik',
+        summary: 'Dark wet spots',
+        immediate: 'Remove sick leaves',
+        treatment: 'Spray copper mix',
+        prevention: 'Keep leaves dry'
+      },
+      'diamond': {
+        crop: 'rice',
+        cropLabel: 'Rice',
+        title: 'Rice Blast',
+        meta: 'High Risk',
+        temp: '24°C–28°C',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBzhA2pgj3caM_x0FbSm7N1V6kS6uqtGYBaVf2DEiRZ2ymRXO2rESMmaVhXV8CpEgth-DXvDq-uAOJAD_iY2lYZiT-hXL_PPYknUkrZ8D4DjR9ZT8ps2I-8nc-UVPA1hldQ4aRQ2y64qzJ5ykDU1uGpIUINvlKqWxekEqP1Kbb6XL-7u3xgf7w3s7Hy9Ytpm2G1mduqrajmYQXn-3b951JICScVte7wqa2dZln4NOkhf-Hd5jIVnY0ppD32YA',
+        summary: 'Gray diamond spots',
+        immediate: 'Drain extra water',
+        treatment: 'Spray Tricyclazole mix',
+        prevention: 'Use strong seeds'
+      },
+      'orange-pustules': {
+        crop: 'wheat',
+        cropLabel: 'Wheat',
+        title: 'Wheat Rust',
+        meta: 'High Risk',
+        temp: '12°C–20°C',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDmXp-JK5xMdhPGlBL8KSyyRIZMkoC9s67Hcf0xAvLavK7cgOb7kCb6AykLy9adVm_I9jntdvyshyIGmnwwn_epAVxA_V8qR9WNeCajfJkmnaKDil47jUXJC3s4-hSr9K5bItNxh0GdFVxwfct9BDzAB7VXl2CMri0AHBgY8ErEmwgVD3cFmlD3BOJfnssUS_MbTFBYCQFiFiGy2cB6bvqXcjM4shgVwPP-yk5vWCZs9njrcoAh_ltPeL9ZwA',
+        summary: 'Orange dust lines',
+        immediate: 'Mark rusty rows',
+        treatment: 'Spray rust mix',
+        prevention: 'Use resistant wheat'
+      },
+      'tan-cigar': {
+        crop: 'maize',
+        cropLabel: 'Maize',
+        title: 'Maize Blight',
+        meta: 'Medium Risk',
+        temp: '18°C–27°C',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDtnyThr8dsBZquiLHaPigAJbkMVCls329ZbNqq-FZaEv9nIuv5XmMZugDrlUVGlb3aJsd7cesAH5FbNjx31e0GmNz9to3vVpmQYrQXTWM_faPG2Qj9OEMnpBrP1qmsSIj8ogQS3bvx2C9idI8R4WjQbM5Ukrl5m2bCmiyJpOdyDglCe0aTA9lSsP0W3yQOoXBPQ6rTdvgw1G4wPqpnbWPDDesgZMh_SC9hJ4dp_sL03DhpZON7nb99-ked8-Tu',
+        summary: 'Long brown spots',
+        immediate: 'Check cob leaves',
+        treatment: 'Spray neem oil',
+        prevention: 'Plow old stalks'
+      },
+      'yellow-skirt': {
+        crop: 'banana',
+        cropLabel: 'Banana',
+        title: 'Banana Wilt',
+        meta: 'Spreads Fast',
+        temp: 'Keep Separate',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAGLrDWzx6JEgzPN8DnbeS-_NI7GBqBs5L5Ay2bnFPC3FavujfXcieevgGd_yBkz0FuEeIpP-idDc-OIwbJdQFM8MbKE4KLzESe_eCYy3BH0LMXUnbTufNgvCgqAseuF4u0zXJFZVSNGkamE1PgcPxuAPoXbrs5-75PUGKXHTkTvlNkv_8lbIcmc0loJmIwkTl9iZPmiKENjdjtGlLT26BBmtxPi070ycRn9QEuvk3MxUU0L1nuV0ouwpeqycd2qA',
+        summary: 'Yellow old leaves',
+        immediate: 'Keep plants apart',
+        treatment: 'Dig sick plants',
+        prevention: 'Wash muddy boots'
+      },
+      'tan-underside': {
+        crop: 'soybean',
+        cropLabel: 'Soybean',
+        title: 'Soybean Rust',
+        meta: 'High Risk',
+        temp: '20°C–29°C',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAGLrDWzx6JEgzPN8DnbeS-_NI7GBqBs5L5Ay2bnFPC3FavujfXcieevgGd_yBkz0FuEeIpP-idDc-OIwbJdQFM8MbKE4KLzESe_eCYy3BH0LMXUnbTufNgvCgqAseuF4u0zXJFZVSNGkamE1PgcPxuAPoXbrs5-75PUGKXHTkTvlNkv_8lbIcmc0loJmIwkTl9iZPmiKENjdjtGlLT26BBmtxPi070ycRn9QEuvk3MxUU0L1nuV0ouwpeqycd2qA',
+        summary: 'Red leaf bumps',
+        immediate: 'Pull sick plants',
+        treatment: 'Spray neem oil',
+        prevention: 'Plant clean seeds'
+      }
+    };
+
+    const cropDefaultSymptom = {
+      tomato: 'water-soaked',
+      rice: 'diamond',
+      wheat: 'orange-pustules',
+      maize: 'tan-cigar',
+      banana: 'yellow-skirt',
+      soybean: 'tan-underside'
+    };
+
+    let currentCrop = 'tomato';
+    let currentPart = 'leaves';
+    let currentSymptom = 'water-soaked';
+
+    function renderResult() {
+      const d = diseases[currentSymptom];
+      if (!d) return;
+      document.getElementById('match-title').textContent = d.title;
+      document.getElementById('match-meta').textContent = d.meta;
+      document.getElementById('match-temp').textContent = d.temp;
+      document.getElementById('match-image').src = d.image;
+      document.getElementById('match-summary').textContent = d.summary;
+      document.getElementById('match-immediate').textContent = d.immediate;
+      document.getElementById('match-treatment').textContent = d.treatment;
+      document.getElementById('match-prevention').textContent = d.prevention;
+      document.getElementById('match-confidence').textContent =
+        d.crop === currentCrop ? 'Likely Match' : 'Possible Match';
+    }
+
+    function selectCrop(crop) {
+      currentCrop = crop;
+      document.querySelectorAll('.crop-btn').forEach(btn => {
+        const active = btn.dataset.crop === crop;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer'
+          : 'crop-btn px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md cursor-pointer';
+      });
+      document.getElementById('selected-crop-label').textContent = diseases[cropDefaultSymptom[crop]].cropLabel;
+      selectSymptom(cropDefaultSymptom[crop]);
+    }
+
+    function selectPart(part) {
+      currentPart = part;
+      const labels = { leaves: 'Leaves', stem: 'Stem / Stalk', fruit: 'Fruit / Grain', roots: 'Roots / Base' };
+      document.getElementById('selected-part-label').textContent = labels[part];
+      document.querySelectorAll('.part-btn').forEach(btn => {
+        const active = btn.dataset.part === part;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'part-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded-md bg-light-surface-variant border border-light-primary text-light-on-surface cursor-pointer'
+          : 'part-btn flex flex-col items-start gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer';
+      });
+      renderResult();
+    }
+
+    function selectSymptom(sym) {
+      currentSymptom = sym;
+      document.querySelectorAll('.sym-btn').forEach(btn => {
+        const active = btn.dataset.symptom === sym;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = active
+          ? 'sym-btn text-left p-gutter-md rounded-md bg-light-surface-variant border border-light-primary flex flex-col gap-gutter-xs cursor-pointer'
+          : 'sym-btn text-left p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container flex flex-col gap-gutter-xs cursor-pointer';
+      });
+      renderResult();
+    }
+
+    function resetIdentifier() {
+      selectPart('leaves');
+      selectCrop('tomato');
+    }
+  </script>
+
+
+</body></html>

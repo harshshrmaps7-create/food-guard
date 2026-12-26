@@ -1,0 +1,6 @@
+{
+  "name": "FieldGuard — Disease Identifier Tool",
+  "description": "Quickly identify common crop diseases by selecting the crop, affected plant part, and visible signs, with clear daily actions, safe treatments, and prevention tips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
